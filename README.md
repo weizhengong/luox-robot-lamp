@@ -38,7 +38,6 @@ I ran D-Robotics' YOLOv8 Python sample on my own photo. The `[BPU_PLAT]` lines s
 
 ![YOLOv8 result image](docs/evidence/stage1/03b_yolo_detection_result.jpg)
 
-Stage 1 Discord update: (link added in Step 8)
 
 ## Hardware
 
@@ -61,8 +60,8 @@ Stage 1 Discord update: (link added in Step 8)
 
 ```bash
 ssh root@192.168.128.10
-uname -a
 ```
+uname -a
 
 ### 3. Connect the board to Wi-Fi
 
@@ -91,7 +90,7 @@ Speak and watch the level meter. Stop with `Ctrl+C`.
 Copy a photo to the board (PowerShell on the PC):
 
 ```powershell
-scp .\pen.jpg root@192.168.128.10:/root/pen.jpg
+scp .\result_scissors.jpg root@192.168.128.10:/root/result_scissors.jpg
 ```
 
 Run detection on the board:
@@ -127,7 +126,6 @@ scp root@192.168.128.10:/root/result_scissors.jpg .
 | `/opt/tros/setup.bash: No such file or directory` | That path is for older ROS 2 Foxy builds | On Humble use `/opt/tros/humble/setup.bash`; I used the plain Python sample instead (Setup step 5) |
 | RDK Studio freezes on "Translating..." | A `.jpg` was opened as text in File management | Restart RDK Studio; download files instead of opening them, or use `scp` |
 | `scp` seems to do nothing | It was typed on the board, not on the PC | Run `scp` in PowerShell on the PC (line starts with `PS C:\...>`) |
-| Files end in `.png.png` | Windows hides file extensions | File Explorer → View → Show → File name extensions |
 
 ## License
 
