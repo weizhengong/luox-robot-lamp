@@ -1,13 +1,13 @@
 # Luox Robot Lamp
 
-Luox is an expressive 5-axis robot desk lamp that follows the person working at the desk, using on-board AI on the D-Robotics RDK X5.
+Luox is a 5-axis robot desk lamp that keeps you motivated while you study or work. Its camera follows you and tells whether you're focused or slacking, and Luox responds with expressive motion. All the AI runs on board the D-Robotics RDK X5.
 
 Built for the **Robotics Dream Keeper Challenge, Winter 2026** by Ong Wei Zheng. Inspired by the open-source [LeLamp](https://github.com/humancomputerlab/LeLamp) by Human Computer Lab.
 
 | Stage | Status | Documents |
 |---|---|---|
 | 1 · Ignite | Done | [Stage 1 evidence](#stage-1-evidence) |
-| 2 · Build | In progress | [Proposal](PROPOSAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Engineering plan](docs/ENGINEERING_PLAN.md) · [Roadmap](ROADMAP.md) |
+| 2 · Build | Done | [Proposal](PROPOSAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Engineering plan](docs/ENGINEERING_PLAN.md) · [Roadmap](ROADMAP.md) |
 | 3 · Launch | Planned | Demo video and benchmarks |
 
 ## Stage 1 evidence
@@ -46,7 +46,7 @@ I ran D-Robotics' YOLOv8 Python sample on my own photo. The `[BPU_PLAT]` lines s
 | D-Robotics RDK X5 V1.0 | Main computer with BPU | — |
 | USB-C data cable to PC | RDK Studio Quick Connect and SSH | USB network (192.168.128.10) |
 | Microphone | Stage 1 sensor test | 3.5 mm audio jack |
-| Camera, IMU, touch sensor, 5 servos | Planned for Stage 3 | MIPI CSI, I2C, GPIO, PWM |
+| OV5647 camera, MPU6050 IMU, TTP223 touch sensor, PCA9685 servo HAT, 5 × MG946R servos | Bought; built into the lamp in Stage 3 (see [Proposal §3](PROPOSAL.md#3-hardware)) | MIPI CSI, I2C, GPIO, PWM |
 
 ## Setup
 
@@ -60,8 +60,8 @@ I ran D-Robotics' YOLOv8 Python sample on my own photo. The `[BPU_PLAT]` lines s
 
 ```bash
 ssh root@192.168.128.10
-```
 uname -a
+```
 
 ### 3. Connect the board to Wi-Fi
 
@@ -90,7 +90,7 @@ Speak and watch the level meter. Stop with `Ctrl+C`.
 Copy a photo to the board (PowerShell on the PC):
 
 ```powershell
-scp .\result_scissors.jpg root@192.168.128.10:/root/result_scissors.jpg
+scp .\pen.jpg root@192.168.128.10:/root/pen.jpg
 ```
 
 Run detection on the board:
