@@ -8,96 +8,56 @@ Details: [Proposal](PROPOSAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Eng
 - [x] Microphone on the 3.5 mm jack through ALSA
 - [x] YOLOv8 running on the BPU
 
-## Stage 2: Build ✅ (Sat 12 Dec)
+## Stage 2: Build ✅ 
 
 - [x] Proposal, architecture, engineering plan and roadmap
 - [x] Discord update
 - [x] Showcase pull request
+Stage 3: Launch 🚀
 
-## Stage 3: Launch 🚀
+Body: 2-servo head (base rotation and head tilt) on MG946R servos. It is my own design and uses no third-party files. The full arm comes back only if everything else is finished.
 
-### Sat 12 Dec: Hardware foundation
+M3 and M4 don't need the printed parts, so do them while M2 prints.
 
-- [ ] Start 3D printing: base, servo mounts, head and arm parts
-- [ ] Connect the OV5647 to CAM0 and check the camera feed
-- [ ] Run `mono2d_body_detection` and check detections in the web viewer
-- [ ] Run YOLOv8 phone detection on its own
-- [ ] Run both AI models at the same time; measure latency and resource use
-- [ ] Check the I2C devices: PCA9685 (0x40) and MPU6050 (0x68)
-- [ ] Test each servo on its own
-- [ ] Check the touch sensor and IMU readings
+M1: Design
+[ ] Design the base, pan-tilt servo mounts and head for the MG946R
+[ ] Make room in the head for the OV5647, touch sensor and MPU6050, and leave slack for the camera ribbon at the pan joint
+[ ] Export the STL files
 
-**Done when:** both AI models have run together, and every hardware part gives valid readings or moves.
+M2: 3D print
+[ ] Print the base, servo mounts and head
+[ ] Test-fit an MG946R in its mount
 
-### Sun 13 Dec: Mechanical assembly and intelligence
+M3: Hardware checks
+[ ] Camera feed from the OV5647 on CAM0
+[ ] I2C devices found: PCA9685 (0x40) and MPU6050 (0x68)
+[ ] Each servo moves on its own; the touch sensor and IMU give valid readings
 
-- [ ] Assemble the lamp base, head and available arm joints
-- [ ] Calibrate each servo's centre position and safe movement limits
-- [ ] `luox_servo`: slow ramps, park, hold-to-stop and movement limits
-- [ ] `luox_phone`: YOLOv8 phone detection as a ROS 2 node
-- [ ] `luox_focus`: person tracking and focus state (focused, slacking, away)
-- [ ] `luox_behaviour`: follow, idle, angry shake, stretch and pause
-- [ ] 30-minute work timer
-- [ ] Make the timer and slacking thresholds configurable, with a short demo mode (for example, phone for 10 s instead of 10 min)
-- [ ] Connect touch-to-stop to every movement command
-- [ ] Log IMU tilt against commanded servo angles
-- [ ] Test the full behaviour sequence
+M4: Both AI models together
+[ ] mono2d_body_detection and YOLOv8 phone detection run at the same time on the BPU
+[ ] Latency and resource use measured
 
-**Fallback decision, Sunday 4 PM:** if the full arm isn't assembled and calibrated, switch to a 2-servo head (base rotation and head tilt).
+M5: Assembly
+[ ] Assemble the base, pan-tilt and head
+[ ] Calibrate each servo's centre position and safe movement limits
 
-**Done when:** Luox follows a person, reacts angrily to a phone, and stops moving when its head is held.
+M6: Main behaviours
+[ ] luox_servo: slow ramps, park and movement limits
+[ ] luox_phone: YOLOv8 phone detection as a ROS 2 node
+[ ] luox_focus: person tracking, focus state (focused, slacking, away) and the 30-minute work timer
+[ ] luox_behaviour: follow, idle, angry shake and pause
+[ ] Touch-to-stop on every movement command
+[ ] Log IMU tilt against commanded servo angles
+[ ] Demo mode with short thresholds (for example, phone for 10 s instead of 10 min)
 
-### Mon 14 Dec: Stabilisation and showcase
+Done when: Luox follows a person, reacts angrily to a phone, and stops moving when its head is held.
 
-- [ ] Fix integration issues and smooth out the movements
-- [ ] Looking-away rule with face landmarks (if time allows)
-- [ ] Measure T1–T4 and complete the benchmark table
-- [ ] Save BPU proof, benchmark logs and screenshots to `docs/evidence/stage3/`
-- [ ] Run a 30-minute stability test
-- [ ] Check what happens when a sensor disconnects, and how it recovers
-- [ ] README Quick Start: clone, build, launch, stop, recovery
-- [ ] Document calibration, hardware connections and safety instructions
-- [ ] Record the demo video (3–7 min, at least 30 s of continuous AI, using demo-mode thresholds)
-
-**Done when:** the main features work reliably, the demo video is recorded and the repository can be reproduced.
-
-### Tue 15 Dec (morning): Release and submission
-
-- [ ] Upload the demo video and add its link to the README
-- [ ] Final Discord announcement
-- [ ] Update the showcase file to Stage 3
-- [ ] Open the final showcase pull request
-
-**Done when:** the documentation, demo video and showcase submission are complete.
-
-## If behind schedule
-
-Cut in this order:
-
-1. Looking-away rule
-2. Face landmark model
-3. Nod animation
-4. Stretch animation
-5. Arm joints beyond base rotation and head tilt
-6. Advanced IMU fusion (keep logging IMU tilt against commanded angles)
-
-Never cut:
-
-- Person following
-- Phone detection
-- Angry reaction
-- Touch-to-stop
-- Basic head movement
-- Basic IMU logging (Stage 3 requires sensor fusion or a documented approach to timing several sensors)
-- Demo video
-
-## Critical milestones
-
-| # | Milestone | When |
-|---|---|---|
-| M1 | Hardware checks complete | Sat night |
-| M2 | Both AI models running together | Sat night |
-| M3 | Arm assembled, or 2-servo fallback chosen | Sun 4 PM |
-| M4 | Main interactive behaviours working | Sun night |
-| M5 | Demo recorded and repository ready | Mon night |
-| M6 | Final showcase submitted | Tue morning |
+M7: Demo and repository
+[ ] Fill in the T1–T4 benchmark table, and save the BPU proof, logs and screenshots to docs/evidence/stage3/
+[ ] Run a 30-minute stability test, and check how it recovers when a sensor disconnects
+[ ] README Quick Start, calibration, hardware connections and safety instructions
+[ ] Record the demo video (3–7 min, at least 30 s of continuous AI, using demo-mode thresholds)
+M8: Submission
+[ ] Upload the demo video and add its link to the README
+[ ] Final Discord announcement
+[ ] Update the showcase file to Stage 3 and open the final showcase pull request
