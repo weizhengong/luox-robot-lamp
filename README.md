@@ -7,7 +7,7 @@ Built for the **Robotics Dream Keeper Challenge, Winter 2026** by Ong Wei Zheng.
 | Stage | Status | Documents |
 |---|---|---|
 | 1 · Ignite | Done | [Stage 1 evidence](#stage-1-evidence) |
-| 2 · Build | Done | [Proposal](PROPOSAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Engineering plan](docs/ENGINEERING_PLAN.md) · [Roadmap](ROADMAP.md) |
+| 2 · Build | Done | [Proposal](docs/PROPOSAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Engineering plan](docs/ENGINEERING_PLAN.md) · [Roadmap](docs/ROADMAP.md) |
 | 3 · Launch | Planned | Demo video and benchmarks |
 
 ## Stage 1 evidence
