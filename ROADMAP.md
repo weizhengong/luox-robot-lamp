@@ -15,10 +15,6 @@ Details: [Proposal](PROPOSAL.md) · [Architecture](docs/ARCHITECTURE.md) · [Eng
 - [x] Showcase pull request
 Stage 3: Launch 🚀
 
-Body: 2-servo head (base rotation and head tilt) on MG946R servos. It is my own design and uses no third-party files. The full arm comes back only if everything else is finished.
-
-M3 and M4 don't need the printed parts, so do them while M2 prints.
-
 M1: Design
 [ ] Design the base, pan-tilt servo mounts and head for the MG946R
 [ ] Make room in the head for the OV5647, touch sensor and MPU6050, and leave slack for the camera ribbon at the pan joint
@@ -57,6 +53,7 @@ M7: Demo and repository
 [ ] Run a 30-minute stability test, and check how it recovers when a sensor disconnects
 [ ] README Quick Start, calibration, hardware connections and safety instructions
 [ ] Record the demo video (3–7 min, at least 30 s of continuous AI, using demo-mode thresholds)
+
 M8: Submission
 [ ] Upload the demo video and add its link to the README
 [ ] Final Discord announcement
